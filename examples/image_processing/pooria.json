@@ -1,0 +1,6 @@
+{
+  "name": "image_processing_example",
+  "version": "0.1.0",
+  "entry": "main.por",
+  "description": "Core image processing pipeline using POORIA Vision"
+}

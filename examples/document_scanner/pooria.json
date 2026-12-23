@@ -1,0 +1,6 @@
+{
+  "name": "document_scanner_example",
+  "version": "0.1.0",
+  "entry": "main.por",
+  "description": "Perspective correction, document rectification, QR scan, and offline OCR"
+}
