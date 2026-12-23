@@ -1,0 +1,6 @@
+{
+  "name": "gesture_tracking_example",
+  "version": "0.1.0",
+  "entry": "main.por",
+  "description": "Hand gesture heuristic and optical-flow motion tracking"
+}

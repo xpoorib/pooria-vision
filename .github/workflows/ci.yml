@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Test (Ubuntu x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install OpenCV, ONNX Runtime, and test dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r backend/requirements-full.txt
+          .venv/bin/pip install --no-deps rapidocr-onnxruntime
+
+      - name: Fetch pinned pooria-language & build pooria-vision
+        run: |
+          make fetch
+          make -j$(nproc)
+
+      - name: Run full test suite (backend + POORIA modules + E2E + examples)
+        env:
+          POORIA_VISION_PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: bash tests/run_all.sh
+
+      - name: Run CPU benchmarks (smoke)
+        run: .venv/bin/python scripts/run-benchmarks.py
+
+      - name: Validate backend wheel build
+        run: |
+          .venv/bin/pip install build
+          .venv/bin/python -m build backend

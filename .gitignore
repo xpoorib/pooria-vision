@@ -1,0 +1,38 @@
+# Build outputs
+/pooria-vision
+/pooria-vision.exe
+build/
+gen/
+generated/
+third_party/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.pbc
+
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Downloaded models & generated test artifacts
+models/*.onnx
+models/*.tflite
+models/*.task
+models/*.pb
+models/*.weights
+models/*.cfg
+tests/fixtures/
+tests/artifacts/
+examples/*/output/
+examples/*/out_*
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/

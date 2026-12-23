@@ -1,0 +1,6 @@
+{
+  "name": "object_detection_example",
+  "version": "0.1.0",
+  "entry": "main.por",
+  "description": "Offline ONNX Runtime object detection, IoU tracking, privacy-first faces, and ecosystem adapters"
+}

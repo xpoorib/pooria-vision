@@ -1,0 +1,9 @@
+{
+  "name": "vision",
+  "version": "0.1.0",
+  "description": "Official computer vision framework for POORIA, backed by OpenCV and ONNX Runtime.",
+  "entry": "modules/Vision.por",
+  "license": "MIT",
+  "repository": "https://github.com/xpoorib/pooria-vision",
+  "dependencies": {}
+}
